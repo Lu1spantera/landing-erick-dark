@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+  /* Brand Luxury Palette */
+  --arc-purple: #531560;
+  --arc-purple-rgb: 83, 21, 96;
+  --arc-gold: #f0ae02;
+  --arc-gold-rgb: 240, 174, 2;
+  --arc-gold-light: #fecd60;
+  --arc-gold-light-rgb: 254, 205, 96;
+  
+  /* Canvas Depth Colors */
+  --arc-black: #050106;
+  --arc-dark: #0b0610;
+  --arc-dark-space: #0f0a17;
+  --arc-gray: #1b1624;
+  --arc-light: #f5f0fa;
+  --arc-text-muted: rgba(245, 240, 250, 0.6);
+  
+  /* Fonts */
+  --arc-font-headline: 'Syne', 'Outfit', sans-serif;
+  --arc-font-body: 'Inter', sans-serif;
+  --arc-font-mono: 'Fira Code', monospace;
+  
+  /* Transitions */
+  --arc-transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Core reset & setup --- */
+body.architect-theme {
+  background-color: var(--arc-black);
+  color: var(--arc-light);
+  font-family: var(--arc-font-body);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* --- Typography Utilities --- */
+.arc-display {
+  font-family: var(--arc-font-headline);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--arc-light) 30%, var(--arc-gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.arc-headline {
+  font-family: var(--arc-font-headline);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--arc-light);
+}
+
+.arc-subtitle {
+  font-family: var(--arc-font-body);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--arc-text-muted);
+  max-width: 600px;
+}
+
+.arc-label {
+  font-family: var(--arc-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--arc-gold);
+}
+
+/* --- Layout Depth & Glow Systems --- */
+.arc-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Cinematic background glow layers */
+.arc-glow-purple {
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--arc-purple-rgb), 0.25) 0%, rgba(var(--arc-purple-rgb), 0) 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.arc-glow-gold {
+  position: absolute;
+  width: 40vw;
+  height: 40vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--arc-gold-rgb), 0.1) 0%, rgba(var(--arc-gold-rgb), 0) 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- Glassmorphism UI Components --- */
+.arc-glass-card {
+  background: rgba(11, 6, 16, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(var(--arc-gold-light-rgb), 0.08);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.4s var(--arc-transition-smooth), transform 0.4s var(--arc-transition-smooth), box-shadow 0.4s var(--arc-transition-smooth);
+}
+
+.arc-glass-card:hover {
+  border-color: rgba(var(--arc-gold-light-rgb), 0.25);
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(var(--arc-purple-rgb), 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* --- High-Conversion Action Button --- */
+.arc-btn-premium {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 36px;
+  background: linear-gradient(135deg, var(--arc-purple) 0%, rgba(var(--arc-purple-rgb), 0.8) 100%);
+  border: 1px solid rgba(var(--arc-gold-light-rgb), 0.3);
+  border-radius: 50px;
+  color: var(--arc-light);
+  font-family: var(--arc-font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(var(--arc-purple-rgb), 0.4);
+  transition: all 0.4s var(--arc-transition-smooth);
+}
+
+.arc-btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--arc-gold-light-rgb), 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.arc-btn-premium:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--arc-gold);
+  box-shadow: 0 15px 40px rgba(var(--arc-gold-rgb), 0.25);
+  color: #fff;
+}
+
+.arc-btn-premium:hover::before {
+  left: 100%;
+}
+
+/* --- Subtitle and link animations --- */
+.arc-interactive-link {
+  font-family: var(--arc-font-mono);
+  color: var(--arc-light);
+  text-decoration: none;
+  font-size: 0.85rem;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.arc-interactive-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--arc-gold);
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition: transform 0.3s var(--arc-transition-smooth);
+}
+
+.arc-interactive-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* --- Motion Animations --- */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.arc-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+  100% { opacity: 0.3; transform: scale(1); }
+}
+
+.arc-pulse-glow {
+  animation: pulse-glow 8s ease-in-out infinite;
+}

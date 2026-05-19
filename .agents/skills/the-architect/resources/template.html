@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Architect | Cinematic Experience Boilerplate</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Una experiencia digital inmersiva diseñada por The Architect. Estilo ultra-premium, surrealismo cinematográfico y conversión obsesiva.">
+  <link rel="icon" type="image/png" href="https://antigravity.google/assets/image/antigravity-logo.png">
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="architect-tokens.css">
+  
+  <style>
+    /* Section and layout specific styles */
+    section {
+      padding: 120px 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Navigation Bar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 6, 16, 0.4);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(254, 205, 96, 0.08);
+      padding: 14px 28px;
+      border-radius: 50px;
+    }
+
+    .logo {
+      font-family: var(--arc-font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--arc-light);
+    }
+
+    .logo span {
+      color: var(--arc-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; /* In a production design, implement a gorgeous hamburger overlay */
+      }
+    }
+
+    /* Hero Layout */
+    #hero {
+      padding-top: 200px;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .hero-btn-group {
+      margin-top: 48px;
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-stats {
+      margin-top: 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      border-top: 1px solid rgba(254, 205, 96, 0.1);
+      padding-top: 40px;
+    }
+
+    .stat-item h3 {
+      font-family: var(--arc-font-headline);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      margin: 0;
+      color: var(--arc-gold-light);
+    }
+
+    .stat-item p {
+      color: var(--arc-text-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 8px 0 0 0;
+    }
+
+    /* Problem Grid */
+    #problem {
+      background: linear-gradient(180deg, var(--arc-black) 0%, var(--arc-dark) 100%);
+    }
+
+    .problem-content {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .problem-text {
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: var(--arc-text-muted);
+    }
+
+    .problem-text strong {
+      color: var(--arc-light);
+    }
+
+    /* Transformation Showcase */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 60px;
+    }
+
+    .showcase-card {
+      border-radius: 24px;
+      padding: 48px;
+      background: rgba(27, 22, 36, 0.2);
+      border: 1px solid rgba(245, 240, 250, 0.05);
+    }
+
+    .showcase-card.after {
+      background: linear-gradient(135deg, rgba(83, 21, 96, 0.15) 0%, rgba(11, 6, 16, 0.3) 100%);
+      border-color: rgba(240, 174, 2, 0.2);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-top: 60px;
+    }
+
+    /* Testimonials Scroll */
+    .testimonials-track {
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+      padding: 40px 0;
+      width: 100%;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .testimonials-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .testimonial-card {
+      min-width: 350px;
+      scroll-snap-align: start;
+    }
+
+    /* Call to Action */
+    #cta {
+      background: radial-gradient(circle at center, rgba(83, 21, 96, 0.3) 0%, var(--arc-black) 70%);
+      text-align: center;
+      padding: 160px 24px;
+    }
+  </style>
+</head>
+<body class="architect-theme">
+
+  <!-- Cinematic Background Glow Layers -->
+  <div class="arc-glow-purple arc-pulse-glow" style="top: -10%; left: -20%;"></div>
+  <div class="arc-glow-gold arc-pulse-glow" style="top: 30%; right: -15%;"></div>
+  <div class="arc-glow-purple" style="bottom: -10%; left: 30%;"></div>
+
+  <!-- HEADER / NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">THE <span>ARCHITECT</span></a>
+      <nav class="nav-links">
+        <a href="#problem" class="arc-interactive-link">El Conflicto</a>
+        <a href="#services" class="arc-interactive-link">Servicios</a>
+        <a href="#difference" class="arc-interactive-link">La Filosofía</a>
+        <a href="#cta" class="arc-interactive-link">Conexión</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="arc-canvas">
+    
+    <!-- 1. HERO SECTION -->
+    <section id="hero">
+      <div class="container">
+        <p class="arc-label arc-float">Dirección Creativa Digital de Elite</p>
+        <h1 class="arc-display" style="margin-top: 24px;">No Diseñamos Webs.<br>Creamos Presencia.</h1>
+        <p class="arc-subtitle" style="margin: 32px auto 0 auto;">
+          Transformamos marcas de alto nivel en experiencias inmersivas del futuro. Composición visual de lujo, copywriting neuro-psicológico e ingeniería frontend a nivel de Awwwards.
+        </p>
+        <div class="hero-btn-group">
+          <a href="#cta" class="arc-btn-premium">Diseña tu Imperio</a>
+          <a href="#problem" class="arc-interactive-link">Ver la Filosofía</a>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>$100M+</h3>
+            <p>Facturado por Clientes</p>
+          </div>
+          <div class="stat-item">
+            <h3>40%</h3>
+            <p>Promedio de Aumento en Conversión</p>
+          </div>
+          <div class="stat-item">
+            <h3>A++</h3>
+            <p>Visual Authority Rating</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEM SECTION -->
+    <section id="problem">
+      <div class="container">
+        <p class="arc-label">El Conflicto Silencioso</p>
+        <div class="problem-content" style="margin-top: 24px;">
+          <h2 class="arc-headline">Tu competencia tiene páginas web. Tú necesitas una máquina de autoridad.</h2>
+          <div class="problem-text">
+            <p>La diferencia entre una marca ignorada y una marca deseada está únicamente en la <strong>percepción visual y emocional</strong>. En el ecosistema premium, un sitio web ordinario destruye el valor de tu servicio.</p>
+            <p>El visitante premium toma una decisión de confianza en <strong>menos de 3 segundos</strong>. Si no sienten que acaban de entrar al futuro del lujo, simplemente se van con el competidor que sí invirtió en su legado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TRANSFORMATIONAL SHOWCASE -->
+    <section id="transformation">
+      <div class="container">
+        <p class="arc-label">La Evolución de la Marca</p>
+        <h2 class="arc-headline" style="margin-top: 24px; text-align: center;">El Salto de Percepción</h2>
+        
+        <div class="showcase-grid">
+          <div class="showcase-card">
+            <p class="arc-label" style="color: #ef4444;">El Enfoque Común</p>
+            <h3 class="arc-headline" style="font-size: 1.5rem; margin-top: 16px;">La Web Genérica</h3>
+            <p style="color: var(--arc-text-muted); line-height: 1.6;">Plantillas aburridas, tiempos de carga lentos, cero emoción, tipografías del sistema y copies planos que no convierten a nadie.</p>
+          </div>
+          <div class="showcase-card after arc-glass-card">
+            <p class="arc-label">The Architect Experience</p>
+            <h3 class="arc-headline" style="font-size: 1.5rem; margin-top: 16px; color: var(--arc-gold-light);">Lujo Digital Inmersivo</h3>
+            <p style="color: var(--arc-light); line-height: 1.6;">Fondos profundos, micro-animaciones aceleradas por GPU, copywriting de neuroventas y una estética pulida que te posiciona instantáneamente como el líder indiscutible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES SECTION -->
+    <section id="services">
+      <div class="container">
+        <p class="arc-label">El Portafolio de Soluciones</p>
+        <h2 class="arc-headline" style="margin-top: 24px; text-align: center;">Servicios de Arquitectura Digital</h2>
+        
+        <div class="services-grid">
+          <div class="arc-glass-card">
+            <p class="arc-label">01 / Concept</p>
+            <h3 class="arc-headline" style="font-size: 1.75rem; margin: 16px 0;">Dirección de Arte y Branding</h3>
+            <p style="color: var(--arc-text-muted); line-height: 1.6; font-size: 0.95rem;">Construimos el universo visual de tu marca: iluminación digital, paletas armónicas, assets 3D surrealistas y una identidad tipográfica inquebrantable.</p>
+          </div>
+          
+          <div class="arc-glass-card">
+            <p class="arc-label">02 / Engineering</p>
+            <h3 class="arc-headline" style="font-size: 1.75rem; margin: 16px 0;">Desarrollo Frontend de Élite</h3>
+            <p style="color: var(--arc-text-muted); line-height: 1.6; font-size: 0.95rem;">Código a medida con interacciones fluidas, smooth scroll nativo, optimización SEO técnica quirúrgica y tiempos de carga imperceptibles.</p>
+          </div>
+          
+          <div class="arc-glass-card">
+            <p class="arc-label">03 / Psychology</p>
+            <h3 class="arc-headline" style="font-size: 1.75rem; margin: 16px 0;">Optimización de Neuro-Conversión</h3>
+            <p style="color: var(--arc-text-muted); line-height: 1.6; font-size: 0.95rem;">Cada pixel tiene intención persuasiva. Implementamos copies hipnóticos y flujos de usuario diseñados para derretir la resistencia a la compra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SOCIAL PROOF SECTION -->
+    <section id="testimonials">
+      <div class="container">
+        <p class="arc-label">Efecto Psicológico</p>
+        <h2 class="arc-headline" style="margin-top: 24px; text-align: center;">Alianzas de Alto Impacto</h2>
+        
+        <div class="testimonials-track">
+          <div class="arc-glass-card testimonial-card">
+            <p style="font-style: italic; font-size: 1.1rem; line-height: 1.6; color: var(--arc-light);">"El rediseño inmersivo duplicó el ticket promedio de nuestra marca premium en solo 30 días. La autoridad visual fue instantánea."</p>
+            <p class="arc-label" style="margin-top: 24px; font-size: 0.7rem;">CEO, Aura Luxury Capital</p>
+          </div>
+          <div class="arc-glass-card testimonial-card">
+            <p style="font-style: italic; font-size: 1.1rem; line-height: 1.6; color: var(--arc-light);">"No es un desarrollador web ordinario. Es un artista digital con mentalidad de negocios millonaria. Increíblemente satisfecho."</p>
+            <p class="arc-label" style="margin-top: 24px; font-size: 0.7rem;">Founder, Tesla Syndicate Labs</p>
+          </div>
+          <div class="arc-glass-card testimonial-card">
+            <p style="font-style: italic; font-size: 1.1rem; line-height: 1.6; color: var(--arc-light);">"El visitante promedio ahora pasa el triple de tiempo en nuestra landing. Nuestro CTR subió de 1.8% a un masivo 6.4%."</p>
+            <p class="arc-label" style="margin-top: 24px; font-size: 0.7rem;">Head of Branding, Zenith Chrono</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE DIFFERENTIAL EXPERIENCE -->
+    <section id="difference">
+      <div class="container" style="text-align: center; max-width: 800px;">
+        <p class="arc-label">Por Qué Jugamos en Otra Liga</p>
+        <h2 class="arc-headline" style="margin-top: 24px;">La diferencia entre una marca ignorada y una marca deseada está en la percepción.</h2>
+        <p style="color: var(--arc-text-muted); line-height: 1.8; margin-top: 24px;">
+          Nuestras páginas no son simples contenedores de información. Son herramientas sofisticadas de conversión emocional que mezclan arte interactivo y código de rendimiento de primer nivel para establecer una autoridad indiscutible.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. CTA SECTION -->
+    <section id="cta">
+      <div class="container">
+        <p class="arc-label">El Siguiente Paso es Inevitable</p>
+        <h2 class="arc-headline" style="margin-top: 24px; font-size: clamp(2.5rem, 6vw, 5rem);">Construyamos tu Legado</h2>
+        <p class="arc-subtitle" style="margin: 24px auto 48px auto;">
+          Tu marca merece una obra maestra visual. Agenda una sesión de consultoría creativa de 15 minutos y descubre cómo redefinir tu autoridad digital.
+        </p>
+        <a href="mailto:architect@agency.com" class="arc-btn-premium">Agendar Consultoría de Élite</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Smooth Scroll (Lenis) & GSAP CDN Inclusions -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+  <script>
+    // Initialize Lenis Smooth Scroll
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      direction: 'vertical',
+      gestureDirection: 'vertical',
+      smooth: true,
+      mouseMultiplier: 1,
+      smoothTouch: false,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Dynamic mouse-tracking card lighting glow effects
+    const cards = document.querySelectorAll('.arc-glass-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // Register GSAP ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Animate Hero Section instantly
+    gsap.from('#hero .arc-label', { opacity: 0, y: -20, duration: 1, ease: 'power4.out' });
+    gsap.from('#hero .arc-display', { opacity: 0, y: 30, duration: 1.2, delay: 0.2, ease: 'power4.out' });
+    gsap.from('#hero .arc-subtitle', { opacity: 0, y: 20, duration: 1, delay: 0.4, ease: 'power4.out' });
+    gsap.from('#hero .hero-btn-group', { opacity: 0, scale: 0.95, duration: 1, delay: 0.6, ease: 'power4.out' });
+    gsap.from('#hero .hero-stats', { opacity: 0, y: 40, duration: 1.2, delay: 0.8, ease: 'power4.out' });
+
+    // Staggered reveal animations for grid cards
+    gsap.from('.services-grid .arc-glass-card', {
+      scrollTrigger: {
+        trigger: '.services-grid',
+        start: 'top 80%',
+      },
+      opacity: 0,
+      y: 50,
+      stagger: 0.15,
+      duration: 1,
+      ease: 'power3.out'
+    });
+
+    // Before/After Transform Cards staggered reveal
+    gsap.from('.showcase-card', {
+      scrollTrigger: {
+        trigger: '.showcase-grid',
+        start: 'top 85%',
+      },
+      opacity: 0,
+      y: 40,
+      stagger: 0.2,
+      duration: 1,
+      ease: 'power3.out'
+    });
+
+    // Testimonial cards reveal
+    gsap.from('.testimonial-card', {
+      scrollTrigger: {
+        trigger: '.testimonials-track',
+        start: 'top 85%',
+      },
+      opacity: 0,
+      scale: 0.95,
+      y: 30,
+      stagger: 0.1,
+      duration: 1,
+      ease: 'power3.out'
+    });
+  </script>
+</body>
+</html>
